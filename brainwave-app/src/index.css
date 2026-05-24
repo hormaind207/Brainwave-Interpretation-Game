@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%, #ffe8f230 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, #ede8ff38 0%, transparent 55%),
+    radial-gradient(ellipse 65% 50% at 0% 100%, #e6f8f228 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 100%, #e4f2ff28 0%, transparent 55%),
+    #fbf8ff;
+  background-attachment: fixed;
+  color: #2d1e4a;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark body {
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%, #4a284838 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, #30285040 0%, transparent 55%),
+    radial-gradient(ellipse 65% 50% at 0% 100%, #1e383828 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 100%, #1a304840 0%, transparent 55%),
+    #121018;
+  color: #f0e8ff;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}

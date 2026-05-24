@@ -1,0 +1,24 @@
+{
+  "name": "뇌파 해독 게임",
+  "short_name": "뇌파 해독",
+  "description": "복소수 연산으로 뒤섞인 뇌파를 분리하고 환자의 뇌 상태를 진단하세요.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf8ff",
+  "theme_color": "#6eb5e8",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
