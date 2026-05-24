@@ -1,5 +1,9 @@
 /** 공통 UI 클래스 — 라이트/다크 대응 */
 
+/** 파형 캔버스 외곽 — 모바일은 밝은 패널, md 이상은 다크 모니터 */
+export const waveformShell =
+  'relative overflow-hidden rounded-2xl border border-[#c4dff0] bg-[#eef2f8] shadow-xl md:border-[#2e2848] md:bg-[#16121e]'
+
 export const shellHeader =
   'border-b border-[#ede5f8] dark:border-[#3d3558] bg-white/70 dark:bg-[#1a1625]/90 backdrop-blur-sm'
 

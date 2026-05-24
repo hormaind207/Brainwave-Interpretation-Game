@@ -39,41 +39,41 @@ body {
   color: #f0e8ff;
 }
 
-/* 모바일·터치 기기: localStorage dark 여부와 무관하게 라이트 UI */
+/* 모바일·터치: data-mobile 또는 좁은 화면 — 항상 라이트 */
 @media (max-width: 767px) {
-  html {
+  html,
+  html.dark,
+  html[data-mobile='true'] {
     color-scheme: light !important;
   }
 
-  html.dark {
-    color-scheme: light !important;
-  }
-
-  html.dark body {
+  html body,
+  html.dark body,
+  html[data-mobile='true'] body {
     background:
       radial-gradient(ellipse 70% 50% at 0% 0%, #ffe8f230 0%, transparent 55%),
       radial-gradient(ellipse 60% 45% at 100% 0%, #ede8ff38 0%, transparent 55%),
       radial-gradient(ellipse 65% 50% at 0% 100%, #e6f8f228 0%, transparent 55%),
       radial-gradient(ellipse 70% 45% at 100% 100%, #e4f2ff28 0%, transparent 55%),
-      #fbf8ff;
-    color: #2d1e4a;
+      #fbf8ff !important;
+    color: #2d1e4a !important;
   }
 }
 
-@media (hover: none) and (pointer: coarse) {
-  html {
-    color-scheme: light !important;
-  }
+html[data-mobile='true'],
+html[data-mobile='true'].dark {
+  color-scheme: light !important;
+}
 
-  html.dark body {
-    background:
-      radial-gradient(ellipse 70% 50% at 0% 0%, #ffe8f230 0%, transparent 55%),
-      radial-gradient(ellipse 60% 45% at 100% 0%, #ede8ff38 0%, transparent 55%),
-      radial-gradient(ellipse 65% 50% at 0% 100%, #e6f8f228 0%, transparent 55%),
-      radial-gradient(ellipse 70% 45% at 100% 100%, #e4f2ff28 0%, transparent 55%),
-      #fbf8ff;
-    color: #2d1e4a;
-  }
+html[data-mobile='true'] body,
+html[data-mobile='true'].dark body {
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%, #ffe8f230 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, #ede8ff38 0%, transparent 55%),
+    radial-gradient(ellipse 65% 50% at 0% 100%, #e6f8f228 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 100% 100%, #e4f2ff28 0%, transparent 55%),
+    #fbf8ff !important;
+  color: #2d1e4a !important;
 }
 
 #root {

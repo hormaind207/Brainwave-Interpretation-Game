@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import type { Screen } from '../types'
 import { useSound } from '../audio'
 import { useGame, useWaveform, PATIENT_A } from '../game'
-import { btnSecondary, textMuted, textTitle } from '../lib/themeClasses'
+import { btnSecondary, textMuted, textTitle, waveformShell } from '../lib/themeClasses'
 
 interface Props {
   onNavigate: (screen: Screen) => void
@@ -42,7 +42,7 @@ export default function HomeScreen({ onNavigate, game }: Props) {
         </div>
 
         <motion.div
-          className="relative w-full h-24 md:h-32 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden"
+          className={`relative w-full h-24 md:h-32 ${waveformShell}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.6 }}

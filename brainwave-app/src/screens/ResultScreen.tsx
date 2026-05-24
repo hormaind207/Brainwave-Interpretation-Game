@@ -20,6 +20,7 @@ import {
   textBody,
   textMuted,
   textTitle,
+  waveformShell,
 } from '../lib/themeClasses'
 
 interface Props {
@@ -136,7 +137,7 @@ export default function ResultScreen({ onNavigate, game }: Props) {
       <div className="flex-1 min-h-0 overflow-y-auto">
         <div className="px-4 md:px-8 py-6 md:py-8 pb-10 max-w-6xl mx-auto w-full flex flex-col gap-6 md:gap-8">
           <motion.div
-            className="relative rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden min-h-[300px]"
+            className={`${waveformShell} min-h-[300px]`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >

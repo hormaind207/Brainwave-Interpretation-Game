@@ -13,6 +13,7 @@ import {
   textBody,
   textMuted,
   textTitle,
+  waveformShell,
 } from '../lib/themeClasses'
 
 interface Props {
@@ -505,7 +506,7 @@ export default function TutorialScreen({ onNavigate, game }: Props) {
         <AnimatePresence mode="wait">
           <motion.div
             key={`v${current}`}
-            className="lg:w-80 xl:w-96 h-56 sm:h-64 lg:h-80 shrink-0 rounded-2xl bg-[#16121e] border border-[#2e2848] p-4 shadow-xl"
+            className={`lg:w-80 xl:w-96 h-56 sm:h-64 lg:h-80 shrink-0 p-4 ${waveformShell}`}
             style={{ boxShadow: `0 8px 32px ${slide.accentColor}22` }}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}

@@ -30,6 +30,7 @@ import {
   textBody,
   textMuted,
   textTitle,
+  waveformShell,
 } from '../lib/themeClasses'
 import { useSound } from '../audio'
 
@@ -62,11 +63,9 @@ const EMPTY_STAGE4_INPUTS = Object.fromEntries(
   BAND_ORDER.map((id) => [id, '']),
 ) as Record<BandId, string>
 
-const CANVAS_CLASS =
-  'relative mx-4 lg:mx-6 mt-3 lg:mt-4 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden shrink-0 h-[clamp(9rem,22vh,13rem)] lg:h-[clamp(10rem,24vh,14rem)]'
+const CANVAS_CLASS = `${waveformShell} mx-4 lg:mx-6 mt-3 lg:mt-4 shrink-0 h-[clamp(9rem,22vh,13rem)] lg:h-[clamp(10rem,24vh,14rem)]`
 
-const CANVAS_DIAGNOSIS_CLASS =
-  'relative mx-4 lg:mx-6 mt-3 lg:mt-4 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden shrink-0 h-[clamp(13rem,34vh,20rem)] sm:h-[clamp(15rem,38vh,22rem)] lg:h-[clamp(17rem,42vh,26rem)]'
+const CANVAS_DIAGNOSIS_CLASS = `${waveformShell} mx-4 lg:mx-6 mt-3 lg:mt-4 shrink-0 h-[clamp(13rem,34vh,20rem)] sm:h-[clamp(15rem,38vh,22rem)] lg:h-[clamp(17rem,42vh,26rem)]`
 
 const PANEL_WRAP_CLASS = 'mx-4 lg:mx-6 mt-2 lg:mt-3 rounded-2xl p-3 lg:p-4 shadow-sm'
 
