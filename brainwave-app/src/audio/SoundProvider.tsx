@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { useIsMobile } from '../lib/useIsMobile'
 import { playSound, resumeAudioContext, type SoundId } from './soundEngine'
 
 interface SoundContextValue {
@@ -27,11 +28,15 @@ function readEnabled(): boolean {
 
 export function SoundProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabled] = useState(readEnabled)
+  const isMobile = useIsMobile()
+  const effectiveEnabled = isMobile ? true : enabled
   const unlockedRef = useRef(false)
 
   useEffect(() => {
-    localStorage.setItem('soundEnabled', String(enabled))
-  }, [enabled])
+    if (!isMobile) {
+      localStorage.setItem('soundEnabled', String(enabled))
+    }
+  }, [enabled, isMobile])
 
   useEffect(() => {
     const unlock = () => {
@@ -49,10 +54,10 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
   const play = useCallback(
     (id: SoundId) => {
-      if (!enabled) return
+      if (!effectiveEnabled) return
       void resumeAudioContext().then(() => playSound(id))
     },
-    [enabled],
+    [effectiveEnabled],
   )
 
   const toggleSound = useCallback(() => {
@@ -60,8 +65,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ enabled, toggleSound, play }),
-    [enabled, toggleSound, play],
+    () => ({ enabled: effectiveEnabled, toggleSound, play }),
+    [effectiveEnabled, toggleSound, play],
   )
 
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>

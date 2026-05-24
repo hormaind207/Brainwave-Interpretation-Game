@@ -17,7 +17,7 @@ export default function HomeScreen({ onNavigate, game }: Props) {
   useWaveform({ canvasRef, patient: PATIENT_A, currentStage: 1 })
 
   return (
-    <div className="relative min-h-svh flex flex-col items-center justify-center px-6 overflow-hidden">
+    <div className="relative h-svh max-h-svh flex flex-col items-center justify-center px-6 overflow-hidden">
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-20 -left-20 w-[480px] h-[480px] rounded-full bg-[#ffd6e8] dark:bg-[#5a2848] opacity-30 dark:opacity-20 blur-3xl" />
         <div className="absolute top-1/3 -right-24 w-[400px] h-[400px] rounded-full bg-[#dcd0ff] dark:bg-[#3a2860] opacity-25 dark:opacity-20 blur-3xl" />
@@ -25,13 +25,13 @@ export default function HomeScreen({ onNavigate, game }: Props) {
       </div>
 
       <motion.div
-        className="relative z-10 flex flex-col items-center gap-10 text-center max-w-2xl"
+        className="relative z-10 flex flex-col items-center gap-6 md:gap-8 text-center max-w-2xl"
         initial={{ opacity: 0, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
       >
         <div className="flex flex-col gap-3">
-          <h1 className={`text-7xl font-bold tracking-tight leading-none ${textTitle}`}>
+          <h1 className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-none ${textTitle}`}>
             뇌파 해독 게임
           </h1>
           <p className={`text-base leading-relaxed mt-2 ${textMuted}`}>
@@ -42,7 +42,7 @@ export default function HomeScreen({ onNavigate, game }: Props) {
         </div>
 
         <motion.div
-          className="relative w-full h-32 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden"
+          className="relative w-full h-24 md:h-32 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.6 }}

@@ -6,6 +6,14 @@
   box-sizing: border-box;
 }
 
+:root:not(.dark) {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   font-family: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
@@ -32,7 +40,9 @@ body {
 }
 
 #root {
-  min-height: 100svh;
+  height: 100svh;
+  max-height: 100svh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }

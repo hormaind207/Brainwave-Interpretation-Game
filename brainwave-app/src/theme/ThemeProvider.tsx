@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { useIsMobile } from '../lib/useIsMobile'
 
 export type Theme = 'light' | 'dark'
 
@@ -26,11 +27,15 @@ function getInitialTheme(): Theme {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => getInitialTheme())
+  const isMobile = useIsMobile()
+  const effectiveTheme: Theme = isMobile ? 'light' : theme
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
-    localStorage.setItem('theme', theme)
-  }, [theme])
+    document.documentElement.classList.toggle('dark', effectiveTheme === 'dark')
+    if (!isMobile) {
+      localStorage.setItem('theme', theme)
+    }
+  }, [effectiveTheme, theme, isMobile])
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next)
@@ -41,8 +46,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ theme, setTheme, toggleTheme }),
-    [theme, setTheme, toggleTheme],
+    () => ({ theme: effectiveTheme, setTheme, toggleTheme }),
+    [effectiveTheme, setTheme, toggleTheme],
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

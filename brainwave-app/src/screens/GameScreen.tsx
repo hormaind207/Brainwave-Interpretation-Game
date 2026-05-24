@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronRight, ChevronLeft, HelpCircle, BarChart2 } from 'lucide-react'
 import type { Screen } from '../types'
@@ -62,6 +62,14 @@ const EMPTY_STAGE4_INPUTS = Object.fromEntries(
   BAND_ORDER.map((id) => [id, '']),
 ) as Record<BandId, string>
 
+const CANVAS_CLASS =
+  'relative mx-4 lg:mx-6 mt-3 lg:mt-4 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden shrink-0 h-[clamp(9rem,22vh,13rem)] lg:h-[clamp(10rem,24vh,14rem)]'
+
+const CANVAS_DIAGNOSIS_CLASS =
+  'relative mx-4 lg:mx-6 mt-3 lg:mt-4 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden shrink-0 h-[clamp(13rem,34vh,20rem)] sm:h-[clamp(15rem,38vh,22rem)] lg:h-[clamp(17rem,42vh,26rem)]'
+
+const PANEL_WRAP_CLASS = 'mx-4 lg:mx-6 mt-2 lg:mt-3 rounded-2xl p-3 lg:p-4 shadow-sm'
+
 interface AnswerInputsProps {
   problem: StageProblem
   patient: ReturnType<typeof useGame>['state']['patient']
@@ -110,31 +118,31 @@ function AnswerInputs({
   return (
     <motion.div className="flex flex-col gap-3">
       {!isStage4 ? (
-        <div className="flex gap-3">
-          <div className="flex-1 flex items-center gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
+          <div className="flex min-w-0 items-center gap-1.5 sm:flex-1">
             <input
               type="number"
               placeholder="실수부 a"
               value={reStr}
               disabled={disabled}
               onChange={(e) => setReStr(e.target.value)}
-              className={`flex-1 px-4 py-2.5 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#8b68d4]/25 disabled:opacity-50 ${inputSurface}`}
+              className={`min-w-0 flex-1 px-3 sm:px-4 py-2.5 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#8b68d4]/25 disabled:opacity-50 ${inputSurface}`}
             />
-            <span className={`${textMuted} font-bold text-lg select-none`}>+</span>
+            <span className={`${textMuted} font-bold text-lg select-none shrink-0`}>+</span>
             <input
               type="number"
               placeholder="허수부 b"
               value={imStr}
               disabled={disabled}
               onChange={(e) => setImStr(e.target.value)}
-              className={`flex-1 px-4 py-2.5 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#8b68d4]/25 disabled:opacity-50 ${inputSurface}`}
+              className={`min-w-0 flex-1 px-3 sm:px-4 py-2.5 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#8b68d4]/25 disabled:opacity-50 ${inputSurface}`}
             />
-            <span className={`${textMuted} font-bold text-sm select-none`}>i</span>
+            <span className={`${textMuted} font-bold text-sm select-none shrink-0`}>i</span>
           </div>
           <button
             onClick={handleSubmit}
             disabled={disabled}
-            className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#8b68d4] text-white font-semibold text-sm hover:bg-[#7558c4] transition-colors disabled:opacity-50"
+            className="flex w-full shrink-0 items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#8b68d4] text-white font-semibold text-sm hover:bg-[#7558c4] transition-colors disabled:opacity-50 sm:w-auto"
           >
             제출
             <ChevronRight className="w-4 h-4" />
@@ -142,7 +150,7 @@ function AnswerInputs({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
             {BAND_ORDER.map((bandId) => {
               const c = patient.bands[bandId]
               return (
@@ -231,12 +239,12 @@ function ProblemPanel({
 
   return (
     <motion.div
-      className={`mx-6 mt-5 rounded-2xl p-5 shadow-sm ${panelSurface}`}
+      className={`${PANEL_WRAP_CLASS} ${panelSurface}`}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.15, duration: 0.4 }}
     >
-      <div className="flex justify-end mb-2">
+      <div className="flex justify-end mb-1 lg:mb-2">
         <button
           onClick={() => {
             play('click')
@@ -255,7 +263,7 @@ function ProblemPanel({
 
       {showHint && (
         <motion.div
-          className={`mb-4 rounded-xl px-4 py-3 ${chipSoft}`}
+          className={`mb-2 lg:mb-3 rounded-xl px-4 py-3 ${chipSoft}`}
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
         >
@@ -264,7 +272,7 @@ function ProblemPanel({
         </motion.div>
       )}
 
-      <div className="flex items-center gap-2 mb-4">
+      <div className="flex items-center gap-2 mb-2 lg:mb-3">
         <span className="text-xs font-semibold tracking-widest text-[#8b68d4]">문제</span>
         <span
           className={`text-xs rounded-full px-2.5 py-0.5 border font-medium text-[#5040a0] dark:text-[#c4b5dc] ${chipSoft}`}
@@ -273,8 +281,8 @@ function ProblemPanel({
         </span>
       </div>
 
-      <div className={`rounded-xl px-5 py-4 mb-4 ${problemBox}`}>
-        <p className={`text-sm text-center mb-3 ${textBody}`}>{problem.description}</p>
+      <div className={`rounded-xl px-4 py-3 lg:px-5 lg:py-4 mb-2 lg:mb-3 ${problemBox}`}>
+        <p className={`text-sm text-center mb-2 lg:mb-3 ${textBody}`}>{problem.description}</p>
         {!isStage4 && (
           <div
             className={`min-h-8 rounded-lg bg-[#ede5f8]/50 dark:bg-[#3d3558]/50 flex items-center justify-center p-2 text-center font-mono font-bold text-sm ${textBody}`}
@@ -308,12 +316,12 @@ function DiagnosisPanel({
 }) {
   return (
     <motion.div
-      className={`mx-6 mt-5 rounded-2xl p-5 shadow-sm ${panelSurface}`}
+      className={`${PANEL_WRAP_CLASS} ${panelSurface}`}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
     >
       <h3 className={`text-sm font-semibold mb-2 ${textTitle}`}>최종 진단</h3>
-      <p className={`text-xs mb-4 leading-relaxed ${textMuted}`}>
+      <p className={`text-xs mb-2 lg:mb-3 leading-relaxed ${textMuted}`}>
         분리된 뇌파를 보고 환자의 뇌 상태를 선택하세요. 파형과 대역 세기를 참고하세요.
       </p>
       <div className="flex flex-col gap-2">
@@ -331,6 +339,47 @@ function DiagnosisPanel({
         ))}
       </div>
     </motion.div>
+  )
+}
+
+function GameHeader({
+  onBack,
+  backLabel,
+  progressPercent,
+  children,
+  trailing,
+}: {
+  onBack: () => void
+  backLabel: string
+  progressPercent?: number
+  children: ReactNode
+  trailing?: ReactNode
+}) {
+  return (
+    <div className={`shrink-0 px-4 lg:px-6 py-3 lg:py-4 ${shellHeader}`}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2 lg:gap-3">
+          <button
+            onClick={onBack}
+            className={`flex shrink-0 items-center gap-1 text-sm ${textBody} hover:opacity-80`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+            {backLabel}
+          </button>
+          {children}
+        </div>
+        {trailing}
+      </div>
+      {progressPercent !== undefined && (
+        <div className={`mt-2 h-1.5 rounded-full overflow-hidden ${progressTrack}`}>
+          <motion.div
+            className="h-full bg-[#8b68d4]"
+            animate={{ width: `${progressPercent}%` }}
+            transition={{ duration: 0.5 }}
+          />
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -407,40 +456,43 @@ export default function GameScreen({ onNavigate, game }: Props) {
     if (!state.diagnosisResult) return null
 
     return (
-      <div className="min-h-svh flex flex-col">
-        <div className={`flex items-center justify-between px-6 py-4 ${shellHeader}`}>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handleBackWithSound}
-              className={`flex items-center gap-1 text-sm ${textBody} hover:opacity-80`}
-            >
-              <ChevronLeft className="w-4 h-4" />
-              뒤로
-            </button>
-            <span className={`text-base font-bold ${textTitle}`}>뇌파 해독 게임</span>
-            <span className="text-xs bg-[#f4f0ff] text-[#8b68d4] rounded-full px-2.5 py-0.5 font-semibold">
-              진단
-            </span>
-          </div>
-          <span className={`text-xs font-bold ${textTitle}`}>점수 {state.score}</span>
-        </div>
+      <div className="h-svh max-h-svh flex flex-col overflow-hidden">
+        <GameHeader
+          onBack={handleBackWithSound}
+          backLabel="뒤로"
+          trailing={
+            <span className={`text-xs font-bold shrink-0 ${textTitle}`}>점수 {state.score}</span>
+          }
+        >
+          <span className={`text-sm lg:text-base font-bold truncate ${textTitle}`}>
+            뇌파 해독 게임
+          </span>
+          <span className="text-xs bg-[#f4f0ff] dark:bg-[#2a2438] text-[#8b68d4] rounded-full px-2.5 py-0.5 font-semibold shrink-0">
+            진단
+          </span>
+        </GameHeader>
 
-        <div className="flex-1 flex flex-col xl:flex-row gap-0">
-          <div className="flex-1 flex flex-col">
-            <motion.div
-              className="relative mx-6 mt-6 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden"
-              style={{ height: '300px' }}
-            >
-              <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" />
-            </motion.div>
-            <DiagnosisPanel onSelect={handleDiagnosis} />
-          </div>
+        <div className="flex-1 min-h-0 overflow-y-auto">
+          <div className="flex flex-col lg:flex-row gap-0 pb-6">
+            <div className="flex-1 flex flex-col min-w-0">
+              <motion.div className={CANVAS_DIAGNOSIS_CLASS}>
+                <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" />
+                <div className="absolute top-3 left-4 flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-[#9888d0]/50" />
+                  <span className="text-[10px] font-mono text-[#9888d0]/45 tracking-wide">
+                    뇌파 모니터
+                  </span>
+                </div>
+              </motion.div>
+              <DiagnosisPanel onSelect={handleDiagnosis} />
+            </div>
 
-          <BandPanel
-            patient={state.patient}
-            currentStage={5}
-            reportedMags={state.playerReportedMagnitudes}
-          />
+            <BandPanel
+              patient={state.patient}
+              currentStage={5}
+              reportedMags={state.playerReportedMagnitudes}
+            />
+          </div>
         </div>
       </div>
     )
@@ -452,34 +504,28 @@ export default function GameScreen({ onNavigate, game }: Props) {
   const progressPercent = ((state.currentStage - 1) / 4) * 100
 
   return (
-    <div className="min-h-svh flex flex-col">
-      <div className={`flex items-center justify-between px-6 py-4 ${shellHeader}`}>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleBackWithSound}
-            className={`flex items-center gap-1 text-sm ${textBody} hover:opacity-80`}
-          >
-            <ChevronLeft className="w-4 h-4" />
-            {state.currentStage === 1 ? '홈' : '뒤로'}
-          </button>
-          <span className={`text-base font-bold ${textTitle}`}>뇌파 해독 게임</span>
-          <div className={`flex items-center gap-1.5 rounded-full px-3 py-1 ${chipSoft}`}>
-            <span className={`text-xs font-semibold ${textBody}`}>스테이지</span>
-            <span className="text-xs font-bold text-[#8b68d4]">{state.currentStage} / 4</span>
+    <div className="h-svh max-h-svh flex flex-col overflow-hidden">
+      <GameHeader
+        onBack={handleBackWithSound}
+        backLabel={state.currentStage === 1 ? '홈' : '뒤로'}
+        progressPercent={progressPercent}
+        trailing={
+          <div className={`flex shrink-0 items-center gap-1.5 rounded-full px-2.5 lg:px-3 py-1 border ${chipSoft}`}>
+            <span className={`text-xs ${textMuted}`}>점수</span>
+            <span className={`text-xs font-bold ${textTitle}`}>{state.score}</span>
           </div>
+        }
+      >
+        <span className={`text-sm lg:text-base font-bold truncate ${textTitle}`}>뇌파 해독 게임</span>
+        <div className={`flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 ${chipSoft}`}>
+          <span className={`text-xs font-semibold ${textBody}`}>스테이지</span>
+          <span className="text-xs font-bold text-[#8b68d4]">{state.currentStage} / 4</span>
         </div>
-        <div className={`flex items-center gap-1.5 rounded-full px-3 py-1 border ${chipSoft}`}>
-          <span className={`text-xs ${textMuted}`}>점수</span>
-          <span className={`text-xs font-bold ${textTitle}`}>{state.score}</span>
-        </div>
-      </div>
+      </GameHeader>
 
-      <div className="flex-1 flex flex-col xl:flex-row gap-0 overflow-hidden">
-        <div className="flex-1 flex flex-col min-w-0">
-          <motion.div
-            className="relative mx-6 mt-6 rounded-2xl bg-[#16121e] border border-[#2e2848] shadow-xl overflow-hidden"
-            style={{ height: '280px' }}
-          >
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+        <div className="flex-1 min-h-0 flex flex-col min-w-0 overflow-y-auto lg:overflow-hidden">
+          <motion.div className={CANVAS_CLASS}>
             <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" />
             <div className="absolute top-3 left-4 flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-[#9888d0]/50" />
@@ -489,16 +535,18 @@ export default function GameScreen({ onNavigate, game }: Props) {
             </div>
           </motion.div>
 
-          <ProblemPanel
-            key={state.currentStage}
-            stage={state.currentStage}
-            problem={problem}
-            patient={state.patient}
-            feedback={localFeedback}
-            inputDisabled={inputDisabled}
-            onSubmit={handleSubmitWithFeedback}
-            onStage4InputChange={state.currentStage === 4 ? setStage4Inputs : undefined}
-          />
+          <div className="flex-1 min-h-0 lg:overflow-y-auto">
+            <ProblemPanel
+              key={state.currentStage}
+              stage={state.currentStage}
+              problem={problem}
+              patient={state.patient}
+              feedback={localFeedback}
+              inputDisabled={inputDisabled}
+              onSubmit={handleSubmitWithFeedback}
+              onStage4InputChange={state.currentStage === 4 ? setStage4Inputs : undefined}
+            />
+          </div>
         </div>
 
         <BandPanel
@@ -506,16 +554,6 @@ export default function GameScreen({ onNavigate, game }: Props) {
           currentStage={state.currentStage}
           stage4Inputs={stage4Inputs}
         />
-      </div>
-
-      <div className="mx-6 mb-4">
-        <div className={`h-2 rounded-full overflow-hidden ${progressTrack}`}>
-          <motion.div
-            className="h-full bg-[#8b68d4]"
-            animate={{ width: `${progressPercent}%` }}
-            transition={{ duration: 0.5 }}
-          />
-        </div>
       </div>
     </div>
   )
@@ -558,7 +596,7 @@ function BandPanel({
 
   return (
     <motion.div
-      className={`xl:w-72 mx-6 xl:mx-0 xl:mr-6 mb-6 xl:mt-6 rounded-2xl p-5 shadow-sm flex flex-col gap-5 ${panelSurface}`}
+      className={`mx-4 lg:mx-0 lg:w-64 lg:mr-6 mb-4 lg:mb-0 lg:mt-0 shrink-0 rounded-2xl p-3 lg:p-4 shadow-sm flex flex-col gap-2 lg:gap-3 ${panelSurface}`}
       initial={{ opacity: 0, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
     >
@@ -574,7 +612,7 @@ function BandPanel({
             : '각 대역의 현재 절댓값 크기'}
       </p>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2 lg:gap-3">
         {BANDS_UI.map((band, i) => {
           const { label, value } = displayMags[i]
           return (

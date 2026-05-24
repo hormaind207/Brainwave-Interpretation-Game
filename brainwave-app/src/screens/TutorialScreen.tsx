@@ -427,8 +427,8 @@ export default function TutorialScreen({ onNavigate, game }: Props) {
   const Visual = slide.Visual
 
   return (
-    <div className="min-h-svh flex flex-col">
-      <div className={`flex items-center justify-between px-8 py-5 pr-28 ${shellHeader}`}>
+    <div className="h-svh max-h-svh flex flex-col overflow-hidden">
+      <div className={`flex shrink-0 items-center justify-between px-4 md:px-8 py-4 md:py-5 pr-4 md:pr-28 ${shellHeader}`}>
         <div className="flex items-center gap-3">
           <span className="text-sm font-semibold text-[#8b68d4]">설명</span>
           <div className="flex gap-1.5">
@@ -459,11 +459,11 @@ export default function TutorialScreen({ onNavigate, game }: Props) {
         </button>
       </div>
 
-      <div className="flex-1 flex flex-col lg:flex-row gap-8 px-8 py-10 max-w-6xl mx-auto w-full">
+      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col lg:flex-row gap-6 lg:gap-8 px-4 md:px-8 py-6 md:py-10 max-w-6xl mx-auto w-full">
         <AnimatePresence mode="wait">
           <motion.div
             key={current}
-            className="flex-1 flex flex-col gap-8"
+            className="flex-1 flex flex-col gap-5 lg:gap-8"
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -24 }}
@@ -476,8 +476,8 @@ export default function TutorialScreen({ onNavigate, game }: Props) {
               >
                 슬라이드 {current + 1} / {slides.length}
               </span>
-              <h2 className={`text-4xl font-bold tracking-tight ${textTitle}`}>{slide.title}</h2>
-              <p className={`text-lg opacity-80 ${textBody}`}>{slide.subtitle}</p>
+              <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight ${textTitle}`}>{slide.title}</h2>
+              <p className={`text-base lg:text-lg opacity-80 ${textBody}`}>{slide.subtitle}</p>
             </div>
 
             <div className="flex flex-col gap-3">
@@ -505,7 +505,7 @@ export default function TutorialScreen({ onNavigate, game }: Props) {
         <AnimatePresence mode="wait">
           <motion.div
             key={`v${current}`}
-            className="lg:w-80 xl:w-96 h-72 lg:h-80 rounded-2xl bg-[#16121e] border border-[#2e2848] p-4 shadow-xl"
+            className="lg:w-80 xl:w-96 h-56 sm:h-64 lg:h-80 shrink-0 rounded-2xl bg-[#16121e] border border-[#2e2848] p-4 shadow-xl"
             style={{ boxShadow: `0 8px 32px ${slide.accentColor}22` }}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -516,7 +516,7 @@ export default function TutorialScreen({ onNavigate, game }: Props) {
         </AnimatePresence>
       </div>
 
-      <div className={`flex items-center justify-between px-8 py-6 ${shellFooter}`}>
+      <div className={`flex shrink-0 items-center justify-between px-4 md:px-8 py-4 md:py-6 ${shellFooter}`}>
         <button
           onClick={prev}
           disabled={current === 0}
