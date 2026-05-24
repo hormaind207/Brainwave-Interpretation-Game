@@ -2,12 +2,12 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react'
-import { useIsMobile } from '../lib/useIsMobile'
+import { MOBILE_MEDIA_QUERY, useIsMobile } from '../lib/useIsMobile'
 
 export type Theme = 'light' | 'dark'
 
@@ -30,12 +30,22 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const isMobile = useIsMobile()
   const effectiveTheme: Theme = isMobile ? 'light' : theme
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle('dark', effectiveTheme === 'dark')
     if (!isMobile) {
       localStorage.setItem('theme', theme)
     }
   }, [effectiveTheme, theme, isMobile])
+
+  useLayoutEffect(() => {
+    const mq = window.matchMedia(MOBILE_MEDIA_QUERY)
+    const onChange = () => {
+      const mobile = mq.matches
+      document.documentElement.classList.toggle('dark', !mobile && theme === 'dark')
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [theme])
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next)

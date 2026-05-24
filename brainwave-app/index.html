@@ -3,8 +3,9 @@
   <head>
     <script>
       ;(function () {
+        var mobile = window.matchMedia('(max-width: 767px)').matches
         var t = localStorage.getItem('theme')
-        if (t === 'dark') {
+        if (!mobile && t === 'dark') {
           document.documentElement.classList.add('dark')
         }
       })()

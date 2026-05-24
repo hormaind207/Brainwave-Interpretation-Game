@@ -88,46 +88,48 @@ export default function ResultScreen({ onNavigate, game }: Props) {
 
   return (
     <motion.div className="h-svh max-h-svh flex flex-col overflow-hidden">
-      <motion.div
-        className={`shrink-0 flex items-center justify-between px-4 md:px-8 py-4 md:py-5 ${shellHeader}`}
-      >
-        <div className="flex items-center gap-2.5">
-          <Brain className="w-5 h-5 text-[#8b68d4]" />
-          <span className={`text-base font-bold ${textTitle}`}>해독 결과</span>
-          <span className="text-xs bg-[#eefaf6] dark:bg-[#1a2824] border border-[#b8e8da] dark:border-[#2a5048] text-[#2a7a68] dark:text-[#6ec4b0] rounded-full px-2.5 py-0.5 font-semibold">
-            {diag.playerChoice}
-          </span>
-          {diag.isCorrect ? (
-            <CheckCircle className="w-5 h-5 text-[#5bb8a2]" />
-          ) : (
-            <XCircle className="w-5 h-5 text-[#d880a0]" />
-          )}
-        </div>
-        <div className="flex gap-3">
-          <button
-            onClick={() => {
-              play('click')
-              resetGame()
-              startGame()
-              play('stage')
-              onNavigate('game')
-            }}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${btnGhost}`}
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            다시 도전
-          </button>
-          <button
-            onClick={() => {
-              play('click')
-              resetGame()
-              onNavigate('home')
-            }}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#8b68d4] hover:bg-[#7558c4] text-white text-sm font-medium transition-colors shadow-md shadow-[#8b68d4]/20"
-          >
-            <Home className="w-3.5 h-3.5" />
-            홈으로
-          </button>
+      <motion.div className={`shrink-0 px-3 sm:px-4 md:px-8 py-3 md:py-5 ${shellHeader}`}>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <Brain className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-[#8b68d4]" />
+            <span className={`text-sm sm:text-base font-bold whitespace-nowrap shrink-0 ${textTitle}`}>
+              해독 결과
+            </span>
+            <span className="text-[11px] sm:text-xs bg-[#eefaf6] dark:bg-[#1a2824] border border-[#b8e8da] dark:border-[#2a5048] text-[#2a7a68] dark:text-[#6ec4b0] rounded-full px-2 py-0.5 sm:px-2.5 font-semibold truncate max-w-[min(11rem,42vw)] sm:max-w-[14rem]">
+              {diag.playerChoice}
+            </span>
+            {diag.isCorrect ? (
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-[#5bb8a2]" />
+            ) : (
+              <XCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-[#d880a0]" />
+            )}
+          </div>
+          <div className="flex gap-2 shrink-0">
+            <button
+              onClick={() => {
+                play('click')
+                resetGame()
+                startGame()
+                play('stage')
+                onNavigate('game')
+              }}
+              className={`flex flex-1 sm:flex-none items-center justify-center gap-1 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${btnGhost}`}
+            >
+              <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+              다시 도전
+            </button>
+            <button
+              onClick={() => {
+                play('click')
+                resetGame()
+                onNavigate('home')
+              }}
+              className="flex flex-1 sm:flex-none items-center justify-center gap-1 px-3 sm:px-4 py-2 rounded-xl bg-[#8b68d4] hover:bg-[#7558c4] text-white text-xs sm:text-sm font-medium whitespace-nowrap transition-colors shadow-md shadow-[#8b68d4]/20"
+            >
+              <Home className="w-3.5 h-3.5 shrink-0" />
+              홈으로
+            </button>
+          </div>
         </div>
       </motion.div>
 

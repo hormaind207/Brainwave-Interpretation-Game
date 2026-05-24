@@ -3,8 +3,9 @@
 // ─────────────────────────────────────────────
 
 import type { BandId, Complex, Patient, StageProblem } from './types'
-import { BAND_META, BAND_ORDER } from './patient'
+import { BAND_ORDER } from './patient'
 import { assertFriendlyComplex } from './friendlyMath'
+import { buildStageProblems } from './problemBuilder'
 
 export interface PresetGameConfig {
   patient: Patient
@@ -54,35 +55,12 @@ function buildConfig(
   assertFriendlyComplex(stage2.answer, `${name} 2단계`)
   assertFriendlyComplex(stage3.answer, `${name} 3단계`)
 
-  const problems: StageProblem[] = [
-    {
-      stage: 1,
-      operation: 'addition',
-      targetBand: s1,
-      operandA: bands[s1],
-      operandB: stage1.operandB,
-      correctAnswer: stage1.answer,
-      description: `${BAND_META[s1].label} 대역의 신호를 보정합니다. 두 복소수를 더해 보정된 신호를 구하세요.`,
-    },
-    {
-      stage: 2,
-      operation: 'subtraction',
-      targetBand: s2,
-      operandA: bands[s2],
-      operandB: stage2.operandB,
-      correctAnswer: stage2.answer,
-      description: `${BAND_META[s2].label} 대역의 노이즈를 제거합니다. 원래 신호에서 노이즈를 빼세요.`,
-    },
-    {
-      stage: 3,
-      operation: 'scalar_multiplication',
-      targetBand: s3,
-      operandA: bands[s3],
-      scalar: stage3.scalar,
-      correctAnswer: stage3.answer,
-      description: `${BAND_META[s3].label} 대역의 신호를 증폭합니다. 복소수에 실수 ${stage3.scalar}를 곱하세요.`,
-    },
-  ]
+  const problems = buildStageProblems(
+    patient,
+    { target: s1, operandB: stage1.operandB, answer: stage1.answer },
+    { target: s2, operandB: stage2.operandB, answer: stage2.answer },
+    { target: s3, answer: stage3.answer, scalar: stage3.scalar },
+  )
 
   return { patient, problems }
 }
@@ -122,16 +100,16 @@ export const PATIENT_POOL: PresetGameConfig[] = [
   ),
   buildConfig(
     '환자 E',
-    { delta: c(3, 4), theta: c(5, 12), alpha: c(4, 3), beta: c(4, 3), gamma: c(5, 12) },
+    { delta: c(3, 4), theta: c(5, 12), alpha: c(6, 8), beta: c(4, 3), gamma: c(5, 12) },
     { target: 'gamma', operandB: c(10, 8), answer: c(15, 20) },
-    { target: 'alpha', operandB: c(4, 3), answer: c(0, 0) },
+    { target: 'alpha', operandB: c(3, 4), answer: c(3, 4) },
     { target: 'beta', scalar: 3, answer: c(12, 9) },
   ),
   buildConfig(
     '환자 F',
-    { delta: c(3, 4), theta: c(6, 8), alpha: c(8, 6), beta: c(4, 3), gamma: c(12, 16) },
+    { delta: c(3, 4), theta: c(6, 8), alpha: c(8, 6), beta: c(9, 12), gamma: c(12, 16) },
     { target: 'gamma', operandB: c(3, 4), answer: c(15, 20) },
-    { target: 'beta', operandB: c(4, 3), answer: c(0, 0) },
+    { target: 'beta', operandB: c(6, 8), answer: c(3, 4) },
     { target: 'alpha', scalar: 2, answer: c(16, 12) },
   ),
 
