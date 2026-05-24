@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { MOBILE_MEDIA_QUERY, useIsMobile } from '../lib/useIsMobile'
+import { getIsMobileViewport, useIsMobile } from '../lib/useIsMobile'
 
 export type Theme = 'light' | 'dark'
 
@@ -20,9 +20,17 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 function getInitialTheme(): Theme {
+  if (getIsMobileViewport()) return 'light'
   const stored = localStorage.getItem('theme')
   if (stored === 'light' || stored === 'dark') return stored
   return 'light'
+}
+
+function applyDocumentTheme(theme: Theme, isMobile: boolean) {
+  const root = document.documentElement
+  const useDark = !isMobile && theme === 'dark'
+  root.classList.toggle('dark', useDark)
+  root.style.colorScheme = useDark ? 'dark' : 'light'
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -31,21 +39,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const effectiveTheme: Theme = isMobile ? 'light' : theme
 
   useLayoutEffect(() => {
-    document.documentElement.classList.toggle('dark', effectiveTheme === 'dark')
+    applyDocumentTheme(theme, isMobile)
     if (!isMobile) {
       localStorage.setItem('theme', theme)
     }
-  }, [effectiveTheme, theme, isMobile])
-
-  useLayoutEffect(() => {
-    const mq = window.matchMedia(MOBILE_MEDIA_QUERY)
-    const onChange = () => {
-      const mobile = mq.matches
-      document.documentElement.classList.toggle('dark', !mobile && theme === 'dark')
-    }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [theme])
+  }, [theme, isMobile])
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next)

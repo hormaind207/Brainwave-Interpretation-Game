@@ -3,10 +3,17 @@
   <head>
     <script>
       ;(function () {
-        var mobile = window.matchMedia('(max-width: 767px)').matches
-        var t = localStorage.getItem('theme')
-        if (!mobile && t === 'dark') {
-          document.documentElement.classList.add('dark')
+        var narrow = window.matchMedia('(max-width: 767px)').matches
+        var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches
+        var mobile = narrow || touch
+        var root = document.documentElement
+        if (mobile) {
+          root.classList.remove('dark')
+          root.style.colorScheme = 'light'
+        } else {
+          var t = localStorage.getItem('theme')
+          root.classList.toggle('dark', t === 'dark')
+          root.style.colorScheme = t === 'dark' ? 'dark' : 'light'
         }
       })()
     </script>
